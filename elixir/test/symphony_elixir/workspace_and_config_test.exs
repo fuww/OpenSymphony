@@ -593,7 +593,9 @@ defmodule SymphonyElixir.WorkspaceAndConfigTest do
       "branchName" => "mt-1",
       "url" => "https://example.org/issues/MT-1",
       "assignee" => %{
-        "id" => "user-1"
+        "id" => "user-1",
+        "name" => "Dev One",
+        "email" => "dev@example.com"
       },
       "labels" => %{"nodes" => [%{"name" => "Backend"}]},
       "inverseRelations" => %{
@@ -630,6 +632,8 @@ defmodule SymphonyElixir.WorkspaceAndConfigTest do
     assert issue.project_slug == "project-a"
     assert issue.project_name == "Project A"
     assert issue.assignee_id == "user-1"
+    assert issue.assignee_name == "Dev One"
+    assert issue.assignee_email == "dev@example.com"
     assert issue.assigned_to_worker
   end
 
@@ -683,6 +687,8 @@ defmodule SymphonyElixir.WorkspaceAndConfigTest do
     issue = Client.normalize_issue_for_test(raw_issue, "user-1")
 
     refute issue.assigned_to_worker
+    assert issue.assignee_name == nil
+    assert issue.assignee_email == nil
   end
 
   test "linear client routes issues matching the assignee OR a configured label" do

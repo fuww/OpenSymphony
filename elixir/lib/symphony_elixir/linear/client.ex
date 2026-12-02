@@ -34,6 +34,8 @@ defmodule SymphonyElixir.Linear.Client do
         url
         assignee {
           id
+          name
+          email
         }
         labels {
           nodes {
@@ -90,6 +92,8 @@ defmodule SymphonyElixir.Linear.Client do
         url
         assignee {
           id
+          name
+          email
         }
         labels {
           nodes {
@@ -501,6 +505,8 @@ defmodule SymphonyElixir.Linear.Client do
       branch_name: issue["branchName"],
       url: issue["url"],
       assignee_id: assignee_field(assignee, "id"),
+      assignee_name: assignee_field(assignee, "name"),
+      assignee_email: assignee_field(assignee, "email"),
       blocked_by: extract_blockers(issue),
       labels: labels,
       assigned_to_worker: assigned_to_worker?(assignee, labels, assignee_filter),
